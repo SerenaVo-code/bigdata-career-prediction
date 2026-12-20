@@ -1,6 +1,8 @@
 # Bản đồ kỹ năng nghề – Big Data Career Prediction
 
-Khai thác 606.878 tin tuyển dụng tiếng Việt (2022–2026) bằng PySpark để xây bản đồ kỹ năng cho 7 nhóm nghề và một website gợi ý hướng nghề cho học sinh lớp 11–12.
+**Đề tài:** Xây dựng bản đồ kỹ năng nghề từ 606.878 tin tuyển dụng tiếng Việt bằng PySpark, quy tắc từ điển và học máy, nhằm gợi ý hướng nghề cho học sinh lớp 11–12 trong bối cảnh AI.
+
+Câu hỏi nghiên cứu và giả thuyết: `docs/research_questions.md`.
 
 **DS200 – Phân tích dữ liệu lớn · UIT · Nhóm 20** · GVHD: Hà Minh Tân
 Thành viên: Võ Thị Thanh Tuyền, Lê Tâm Dương, Lê Thị Bảo Trân, Lê Minh Thông, Nguyễn Trọng Nhân
@@ -55,7 +57,7 @@ make evaluate       # mở 280 tin kiểm thử một lần
 
 - [Đề cương báo cáo và thiết kế thực nghiệm (Drive)](https://docs.google.com/document/d/1fHmuaRsewoRXGjkJB2Apv0kHKSVvX406rX6JSf2Ny2w/edit)
 - [Thư mục đồ án (Drive)](https://drive.google.com/drive/folders/1A316dyytsn7XRQDJBbuPnnRWc9yTWcin)
-- `docs/data_card.md` · `docs/experiment_design.md` · `docs/results.md` · `docs/project_map.md`
+- `docs/research_questions.md` · `docs/data_card.md` · `docs/experiment_design.md` · `docs/results.md` · `docs/project_map.md`
 
 ## Dữ liệu và giấy phép
 

@@ -1,5 +1,5 @@
 """Các hàm dùng chung của phương pháp B (tách câu → vector Word2Vec → hồi quy logistic theo từng kỹ năng).
-Được dùng bởi b11 (tách câu), b13 (huấn luyện + chấm toàn bộ) và b14 (đánh giá trên mẫu gán nhãn)."""
+Được dùng bởi experiments/archive_sentence_level: split_sentences.py, train_classifier.py, evaluate.py."""
 import numpy as np, pandas as pd
 from pyspark.sql import functions as F
 from pyspark.sql.functions import pandas_udf

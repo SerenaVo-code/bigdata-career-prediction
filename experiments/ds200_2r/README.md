@@ -23,11 +23,23 @@ python -m career_map.labeling.annotations bang thong_nhat_*.json --chi_xac_nhan 
 make features && make calibrate && make evaluate
 ```
 
+### Tùy chọn
+
+| Cờ | Tác dụng |
+|---|---|
+| `--can_bang` | `class_weight='balanced'` cho LR và SVM; chạy vào thư mục `--ra` riêng để so với bản thường |
+| `--nhom_tin nhom.csv` | Báo riêng kết quả kiểm thử theo nhóm tin, ví dụ `co_goi_y_AI` / `khong_goi_y_AI` |
+| `--bootstrap 1000` | Số lần lấy mẫu lại theo tin cho khoảng tin cậy 95% của micro/macro-F1 và chênh lệch so với A |
+| `--cho_phep_thieu_nhan` | Chỉ dùng khi chạy thử. Mặc định thiếu nhãn hiệu chỉnh/kiểm thử thì **dừng** |
+
+**Khóa kiểm thử** ghi mã băm của `tach_tap.csv`, phần nhãn học + hiệu chỉnh, từ điển kỹ năng, file A ngoài (nếu có), cờ `--can_bang` và commit mã. Khi mở kiểm thử, đầu vào nào đổi thì dừng; commit đổi thì cảnh báo.
+
 ## Đầu ra (`data/processed/ds200_2r/`)
 
 - `tong_ket_*.csv`: TP, FP, FN, micro P/R/F1, macro-F1, số kỹ năng có mẫu dương và dưới 5 mẫu dương, thời gian học và dự đoán, tin/giây, bộ nhớ đỉnh. Kiểm thử báo riêng 2022–2025 và 2026.
 - `theo_ky_nang_*.csv`: P/R/F1 và số mẫu dương từng kỹ năng.
 - `khoa.json`: ngưỡng từng kỹ năng, mã băm `tach_tap.csv`, thời điểm khóa. Bước mở kiểm thử từ chối chạy nếu `tach_tap.csv` đã đổi.
+- `khoang_tin_cay_kiem_thu.csv`: khoảng tin cậy bootstrap 95% (lấy mẫu lại theo tin, ghép cặp giữa các cấu hình).
 - `bat_dong_A_mo_hinh.csv`: chỗ A và mô hình khác nhau, phân loại "mô hình bắt được chỗ A bỏ sót", "sửa lỗi gắn nhầm của A", "lỗi mới".
 
 ## Quy ước

@@ -1,5 +1,5 @@
 """Bước 3d – Dùng cột technical_skills / soft_skills của VietJobs làm "hạt giống" mở rộng từ điển.
-- Gán nghề cho tin VietJobs bằng cùng luật chức danh (nghe_luat.gan), giữ 7 nghề đã chọn.
+- Gán nghề cho tin VietJobs bằng cùng luật chức danh (occupation_rules.gan), giữ 7 nghề đã chọn.
 - Tách danh sách kỹ năng, chuẩn hóa, đếm số tin nhắc tới mỗi cụm từ theo nghề.
 - Kiểm tra cụm từ đã được từ điển phủ chưa → danh sách cụm từ CHƯA PHỦ để nhóm xem và bổ sung từ điển.
 Đầu ra: bang/b3_vietjobs_hat_giong.csv (top 150 cụm từ/nghề), độ phủ của từ điển trên kỹ năng VietJobs.

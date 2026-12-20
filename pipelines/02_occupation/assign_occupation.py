@@ -1,5 +1,5 @@
 """Bước 3a – Gắn mã nghề cho TỪNG tin (bước 2 mới chỉ tạo bảng tổng hợp).
-Dùng đúng luật của bước 2 (nghe_luat.py), 2 lượt: chức danh chuẩn → tiêu đề gốc.
+Dùng đúng luật của bước 2 (career_map/resources/occupation_rules.py), 2 lượt: chức danh chuẩn → tiêu đề gốc.
 Đầu ra:
   gold/nghe_tung_tin   : id, year, ma_nghe, nhom_cap cho mọi tin đã gán (31 nghề) – dùng cho website
   silver/tinix_nghe7   : tin của 7 nghề đã chọn + văn bản (mô tả + yêu cầu, viết thường) – đầu vào dò kỹ năng
