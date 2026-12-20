@@ -86,3 +86,22 @@ def test_tu_khoa_va_so_sanh():
     assert {"lap_mach", "lap_trinh"} <= hoat_dong_tu_loi_ke("Em làm robot Arduino và viết code Python", KHO)
     rows = so_sanh("DU_LIEU", "MARKETING", KHO)
     assert rows and all("ky_nang" in r for r in rows)
+
+
+def test_chi_doan_tu_mon_hoc_thi_muc_khop_thap():
+    """Chỉ chọn môn, bỏ qua câu hỏi thêm: không hướng nào được coi là khớp rõ (website sẽ báo, không ép gợi ý)."""
+    kq = goi_y(HoSo(mon=["SU"]), KHO)
+    assert kq and all(r["muc_khop"] == "thấp" for r in kq)
+
+
+def test_the_manh_mem_khong_tu_day_nghe_len_cao():
+    """Chỉ chọn kỹ năng mềm, không có hoạt động: mọi hướng đều 'thấp', điểm thế mạnh bị chặn."""
+    kq = goi_y(HoSo(the_manh=["GIAO_TIEP", "LAM_VIEC_NHOM", "CAN_THAN", "SANG_TAO"]), KHO)
+    assert all(r["muc_khop"] == "thấp" for r in kq)
+    assert all(r["diem_the_manh"] <= 4 * 1.5 for r in kq)
+
+
+def test_bang_chung_co_so_tin_va_khoang_tin_cay():
+    r = goi_y(HoSo(mon=["TOAN"], tra_loi_them={"TOAN": ["ve_bieu_do"]}), KHO)[0]
+    k = r["ky_nang"][0]
+    assert k["n_2025"] and k["ci_2025"][0] <= k["ty_le_2025"] <= k["ci_2025"][1]

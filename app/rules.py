@@ -9,7 +9,12 @@ Quy tắc chấm điểm:
       - Hoạt động em đã xác nhận (chọn trải nghiệm, trả lời câu hỏi thêm, tự kể): trọng số 1.
       - Hoạt động chỉ đoán từ môn học (em bỏ qua câu hỏi thêm): trọng số 0,3.
     Điểm hoạt động = 3 × tổng (trọng số × hệ số chính/phụ) cao nhất của từng nhiệm vụ khớp.
-  * Thế mạnh em tự nhận: cộng tỷ lệ tin năm 2025 của nghề có nhắc kỹ năng đó ÷ 20, tối đa 1,5 điểm mỗi thế mạnh.
+  * Thế mạnh em tự nhận: chỉ cộng phần tỷ lệ tin năm 2025 của nghề VƯỢT trung bình 7 nghề, ÷ 10, tối đa 1,5 điểm mỗi
+    thế mạnh. Nhờ vậy nghề có tin viết nhiều kỹ năng mềm không tự nhiên được cộng nhiều hơn.
+  * Mức khớp chỉ tính hoạt động em ĐÃ XÁC NHẬN (không tính hoạt động đoán từ môn học): "cao" khi điểm ≥ 6
+    (khoảng hai nhiệm vụ chính), "vừa" khi ≥ 3, còn lại "thấp".
+    Hướng "thấp" không được đưa lên nhóm gợi ý chính; nếu không có hướng nào từ "vừa" trở lên, website báo rằng
+    hồ sơ có thể thuộc nhóm nghề chưa có trong dữ liệu.
   * Điều kiện học tập KHÔNG dùng để loại hay hạ điểm nghề nào; chỉ được ghi lại trong hồ sơ.
 """
 from __future__ import annotations
@@ -18,7 +23,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 TRONG_SO_XAC_NHAN, TRONG_SO_DOAN = 1.0, 0.3
-HE_SO_NHIEM_VU, CHIA_TY_LE, TRAN_THE_MANH = 3.0, 20.0, 1.5
+HE_SO_NHIEM_VU, CHIA_TY_LE, TRAN_THE_MANH = 3.0, 10.0, 1.5
+NGUONG_KHOP_CAO, NGUONG_KHOP_VUA = 6.0, 3.0
+N_IT = 300                  # dưới số tin này thì tỷ lệ của năm đó dao động lớn → cảnh báo trên website
 HE_SO_PHU = 0.5
 NAM_SO_SANH = (2022, 2025)
 
@@ -47,6 +54,15 @@ class KhoTriThuc:
             return None
         nam = dict(zip(r["nam"], r["ty_le"]))
         return r["ten"], nam.get(NAM_SO_SANH[0]), nam.get(NAM_SO_SANH[1])
+
+    def so_tin(self, ma_nghe, nam):
+        return self.web.get(ma_nghe, {}).get("so_tin", {}).get(str(nam))
+
+    def ty_le_tb(self, ma_kn, nam=NAM_SO_SANH[1]):
+        """Tỷ lệ trung bình của kỹ năng trên các nghề có số liệu năm `nam`."""
+        v = [self.ty_le_ky_nang(n["ma"], ma_kn) for n in self.nghe]
+        v = [x[2] for x in v if x and x[2] is not None]
+        return sum(v) / len(v) if v else None
 
     def vi_du(self, ma_nghe, ma_kn):
         for k in self.web.get(ma_nghe, {}).get("ky_nang", []):
@@ -153,7 +169,7 @@ def tom_tat(hs: HoSo, kho: KhoTriThuc) -> list:
 
 # ---------------- Gợi ý ----------------
 def cham_diem_nghe(n: dict, hd: dict, hs: HoSo, kho: KhoTriThuc) -> dict:
-    ly_do, nv_khop, diem_hd = [], [], 0.0
+    ly_do, nv_khop, diem_hd, diem_xn = [], [], 0.0, 0.0
     for nv in n["nhiem_vu"]:
         trung = [h for h in nv["hoat_dong"] if h in hd]
         if not trung:
@@ -162,6 +178,8 @@ def cham_diem_nghe(n: dict, hd: dict, hs: HoSo, kho: KhoTriThuc) -> dict:
         h_tot = max(trung, key=diem_h)
         w, trung = hd[h_tot]["trong_so"], [h_tot]
         diem_hd += HE_SO_NHIEM_VU * diem_h(h_tot)
+        if w >= TRONG_SO_XAC_NHAN:
+            diem_xn += HE_SO_NHIEM_VU * diem_h(h_tot)
         nv_khop.append(nv["ma"])
         ly_do.append({"loai": "nhiem_vu", "trong_so": w,
                       "cau": f"Em {'thích' if w >= TRONG_SO_XAC_NHAN else 'có thể thích'} "
@@ -172,14 +190,27 @@ def cham_diem_nghe(n: dict, hd: dict, hs: HoSo, kho: KhoTriThuc) -> dict:
         if not r or r[2] is None:
             continue
         ten, _, r25 = r
-        cong = min(r25 / CHIA_TY_LE, TRAN_THE_MANH)
+        tb = kho.ty_le_tb(ma) or 0.0
+        cong = min(max(r25 - tb, 0.0) / CHIA_TY_LE, TRAN_THE_MANH)
         diem_tm += cong
-        if r25 >= 10:
+        if cong > 0:
             ten_tm = next(x["ten"] for x in kho.cau_hoi["the_manh"] if x["ma"] == ma).lower()
             ly_do.append({"loai": "the_manh", "trong_so": cong,
-                          "cau": f"Em tự thấy mình {ten_tm} → {fmt(r25)}% tin {n['ten']} năm 2025 nhắc “{ten.lower()}”."})
+                          "cau": f"Em tự thấy mình {ten_tm} → {fmt(r25)}% tin {n['ten']} năm 2025 nhắc “{ten.lower()}”, "
+                                 f"cao hơn mức trung bình {fmt(tb)}% của các nghề."})
+    muc = "cao" if diem_xn >= NGUONG_KHOP_CAO else "vừa" if diem_xn >= NGUONG_KHOP_VUA else "thấp"
     return {"diem": round(diem_hd + diem_tm, 2), "diem_hoat_dong": round(diem_hd, 2), "diem_the_manh": round(diem_tm, 2),
+            "muc_khop": muc,
             "nhiem_vu_khop": nv_khop, "ly_do": ly_do}
+
+
+def wilson_pct(ty_le_pct, n, z=1.96):
+    """Khoảng tin cậy Wilson 95% (đơn vị %) từ tỷ lệ % và số tin n."""
+    p = ty_le_pct / 100
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return (round(100 * max(c - h, 0), 1), round(100 * min(c + h, 1), 1))
 
 
 def fmt(x):
@@ -198,7 +229,10 @@ def bang_chung(n: dict, nv_khop: list, kho: KhoTriThuc, toi_da=6) -> list:
     for k in ma_kn:
         r = kho.ty_le_ky_nang(n["ma"], k)
         if r and r[2] is not None:
-            out.append({"ma": k, "ten": r[0], "ty_le_2022": r[1], "ty_le_2025": r[2], "gan_nhiem_vu": k in gan})
+            n22, n25 = kho.so_tin(n["ma"], NAM_SO_SANH[0]), kho.so_tin(n["ma"], NAM_SO_SANH[1])
+            ci = wilson_pct(r[2], n25) if n25 else (None, None)
+            out.append({"ma": k, "ten": r[0], "ty_le_2022": r[1], "ty_le_2025": r[2], "gan_nhiem_vu": k in gan,
+                        "n_2022": n22, "n_2025": n25, "ci_2025": ci})
         if len(out) >= toi_da:
             break
     return out

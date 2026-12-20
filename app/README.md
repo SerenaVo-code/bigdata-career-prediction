@@ -1,6 +1,6 @@
 # Bản đồ kỹ năng nghề – website gợi ý hướng nghề (Streamlit)
 
-Nhóm 20 · Phân tích dữ liệu lớn · UIT. Website giúp học sinh lớp 11–12 đi từ việc mình thích đến vài hướng nghề có căn cứ, kèm số liệu từ 110.696 tin tuyển dụng thật (TiniX 2022–2025, xử lý bằng PySpark).
+Nhóm 20 · Phân tích dữ liệu lớn · UIT. Website giúp học sinh lớp 11–12 đi từ việc mình thích đến vài hướng nghề có căn cứ, kèm số liệu từ 110.696 tin tuyển dụng thật của 7 nhóm nghề (TiniX 2022–2026, xử lý bằng PySpark; so sánh theo năm dùng 98.602 tin 2022–2025).
 
 ## Chạy thử
 
@@ -29,8 +29,8 @@ python -m pytest -q ../tests/app    # 12 kiểm thử: bộ quy tắc + đi hế
 3. **Thế mạnh** em tự nhận, cùng điều kiện học tập. Điều kiện chỉ được ghi lại, không dùng để loại nghề nào.
 4. **Xác nhận hồ sơ.** Em đọc tóm tắt, bỏ hoặc thêm việc mình thích.
 5. **Các hướng nghề.**
-   - 3 hướng chính và các hướng khác.
-   - Mỗi hướng có: lý do, nhiệm vụ gần em, kỹ năng 2022 → 2025, tỷ lệ tin nhắc AI, câu trích, việc có thể thử.
+   - Tối đa 3 hướng chính (mức khớp vừa hoặc cao) và các hướng khác. Nếu không hướng nào khớp rõ, website báo hồ sơ có thể thuộc nhóm nghề chưa có dữ liệu.
+   - Mỗi hướng có: mức khớp, lý do, nhiệm vụ gần em, kỹ năng 2022 → 2025 kèm số tin và khoảng tin cậy 95%, tỷ lệ tin nhắc AI, câu trích, việc có thể thử.
    - So sánh hai hướng.
 6. **Ghi lại lựa chọn:** hướng muốn tìm hiểu, đặc điểm bản thân, dẫn chứng, việc sẽ thử. Tải phiếu JSON để nhóm đánh giá trước và sau.
 
@@ -45,6 +45,10 @@ python -m pytest -q ../tests/app    # 12 kiểm thử: bộ quy tắc + đi hế
 | Hệ số: hoạt động chính của nhiệm vụ | 1 |
 | Hệ số: hoạt động phụ của nhiệm vụ | 0,5 |
 
-**Điểm thế mạnh.** Cộng (tỷ lệ tin năm 2025 của nghề nhắc kỹ năng đó) ÷ 20, tối đa 1,5 điểm mỗi thế mạnh.
+**Điểm thế mạnh.** Chỉ cộng phần tỷ lệ tin năm 2025 của nghề nhắc kỹ năng đó **vượt trung bình 7 nghề**, ÷ 10, tối đa 1,5 điểm mỗi thế mạnh. Nghề có tin viết nhiều kỹ năng mềm vì thế không tự được cộng nhiều hơn.
+
+**Mức khớp.** Chỉ tính hoạt động em đã xác nhận: cao khi điểm ≥ 6, vừa khi ≥ 3, còn lại thấp. Hướng mức thấp không vào nhóm gợi ý chính.
+
+**Số tin.** Bảng kỹ năng ghi số tin 2022 và 2025 cùng khoảng tin cậy Wilson 95% cho tỷ lệ 2025; năm nào dưới 300 tin thì có cảnh báo.
 
 Kết quả là các nghề được xếp theo điểm, không chọn thay học sinh. Mọi dòng "Vì sao có gợi ý này?" đều sinh ra từ đúng các điểm trên.

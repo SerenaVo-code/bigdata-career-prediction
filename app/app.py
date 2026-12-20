@@ -148,10 +148,17 @@ elif ss.buoc == 4:
              "Em mở từng hướng, so sánh, rồi tự chọn hướng muốn tìm hiểu sâu.")
     if not kq:
         st.info("Chưa đủ thông tin để gợi ý. Em quay lại thêm việc em thích nhé.")
-    chinh, khac = kq[:3], kq[3:]
+    tot = [r for r in kq if r["muc_khop"] != "thấp"]
+    chinh = tot[:3]
+    khac = [r for r in kq if r not in chinh]
+    if kq and not tot:
+        st.warning("Hồ sơ của em chưa khớp rõ với 7 nhóm nghề có trong dữ liệu (CNTT, Phân tích dữ liệu, Thiết kế, "
+                   "Marketing, Kế toán, Xây dựng, Kỹ sư điện). Em có thể quay lại bước 2 kể thêm việc em thích làm, "
+                   "hoặc hướng em quan tâm thuộc nhóm nghề website chưa có dữ liệu, ví dụ Y – Dược, Giáo dục, Luật. "
+                   "Các hướng dưới đây chỉ để tham khảo.")
 
     def the_nghe(r, mo):
-        with st.expander(f"**{r['ten']}**", expanded=mo):
+        with st.expander(f"**{r['ten']}** · mức khớp: {r['muc_khop']}", expanded=mo):
             st.write(r["mo_ta"])
             st.markdown("**Vì sao có gợi ý này?**")
             for l in r["ly_do"]:
@@ -159,9 +166,15 @@ elif ss.buoc == 4:
             if r["nhiem_vu"]:
                 st.markdown("**Những nhiệm vụ của nghề gần với em:** " + "; ".join(nv["ten"] for nv in r["nhiem_vu"]) + ".")
             so_tin = f"{r['so_tin_2025']:,}".replace(",", ".") if r.get("so_tin_2025") else "?"
-            st.markdown(f"**Kỹ năng tin tuyển dụng hay nhắc** (% tin của nghề có nhắc kỹ năng; {so_tin} tin năm 2025)")
+            n22 = r["ky_nang"][0]["n_2022"] if r["ky_nang"] else None
+            so22 = f"{n22:,}".replace(",", ".") if n22 else "?"
+            st.markdown(f"**Kỹ năng tin tuyển dụng hay nhắc** (% tin của nghề có nhắc kỹ năng; {so22} tin năm 2022, {so_tin} tin năm 2025)")
+            if n22 and n22 < 300:
+                st.caption(f"⚠️ Năm 2022 nghề này chỉ có {so22} tin nên tỷ lệ 2022 dao động khá lớn; nên xem cùng khoảng tin cậy.")
             df = pd.DataFrame([{"Kỹ năng": k["ten"] + (" ⭐" if k["gan_nhiem_vu"] else ""),
-                                "2022 (%)": k["ty_le_2022"], "2025 (%)": k["ty_le_2025"]} for k in r["ky_nang"]])
+                                "2022 (%)": k["ty_le_2022"], "2025 (%)": k["ty_le_2025"],
+                                "2025 – khoảng tin cậy 95%": (f"{fmt(k['ci_2025'][0])}–{fmt(k['ci_2025'][1])}"
+                                                              if k["ci_2025"][0] is not None else "–")} for k in r["ky_nang"]])
             st.dataframe(df, hide_index=True, use_container_width=True, column_config={
                 "Kỹ năng": st.column_config.TextColumn(width="large"),
                 "2022 (%)": st.column_config.NumberColumn(format="%.1f", width="small"),
