@@ -11,7 +11,7 @@ from math import sqrt
 from career_map.common.spark_env import *
 from pyspark.sql import functions as F
 from career_map.resources.skills_dictionary import K, ALL, NGHE_CHON
-from career_map.trends.stats import wilson
+from career_map.trends.stats import benjamini_hochberg, cochran_armitage, p_hai_phia, wilson
 t0 = time.time(); s = spark("B15_xu_huong")
 A = s.read.parquet(f"{OUT}/gold/ky_nang_A").select("id", "year", "ma_nghe", "nhom_cap", "ky_nang_A")
 B = s.read.parquet(f"{OUT}/gold/ky_nang_B").select("id", "ky_nang_B")
@@ -50,18 +50,33 @@ D["chenh_dieu_chinh_do_dai_diem_pt"] = (b.ty_le_A_dieu_chinh_do_dai - a.ty_le_A_
 pp = (a.k_A + b.k_A) / (a.n_tin + b.n_tin); se = np.sqrt(pp * (1 - pp) * (1 / a.n_tin + 1 / b.n_tin))
 D["z"] = (b.ty_le_A - a.ty_le_A) / se.replace(0, np.nan)
 D["co_y_nghia_5pct"] = D.z.abs() > 1.96
+D["p_z"] = D.z.map(p_hai_phia)
+# Kiểm định xu hướng trên cả 4 năm 2022–2025 (Cochran–Armitage), không chỉ hai năm đầu – cuối
+xh = (T[T.nam.between(2022, 2025)].sort_values("nam").groupby(["ma_nghe", "ma_ky_nang", "nhom_cap"])
+      .apply(lambda g: pd.Series(cochran_armitage(g.k_A.values, g.n_tin.values, g.nam.values - 2022),
+                                 index=["z_xu_huong_4_nam", "p_xu_huong_4_nam"])))
+D = D.join(xh)
+# Hiệu chỉnh kiểm định nhiều lần (Benjamini–Hochberg), tính riêng cho từng nhóm cấp bậc
+for cot in ["p_z", "p_xu_huong_4_nam"]:
+    D["q_" + cot[2:]] = D.groupby(level="nhom_cap")[cot].transform(lambda s: pd.Series(benjamini_hochberg(s.values), index=s.index))
 D["B_chenh_diem_pt"] = (b.ty_le_B - a.ty_le_B) * 100
 D["B_cung_chieu"] = np.sign(D.chenh_tho_diem_pt.round(6)) == np.sign(D.B_chenh_diem_pt.round(6))
-D["ket_luan"] = np.select(
+D["ket_luan_cu"] = np.select(
     [D.co_y_nghia_5pct & (D.chenh_tho_diem_pt > 0) & (D.chenh_dieu_chinh_do_dai_diem_pt > 0) & D.B_cung_chieu,
      D.co_y_nghia_5pct & (D.chenh_tho_diem_pt < 0) & (D.chenh_dieu_chinh_do_dai_diem_pt < 0) & D.B_cung_chieu],
     ["TĂNG (vững)", "GIẢM (vững)"], default="chưa rõ")
+# Kết luận mới: q < 0,05 cho cả so sánh 2022–2025 và xu hướng 4 năm, cùng chiều sau điều chỉnh độ dài.
+# Không dùng B làm bằng chứng vì B học từ nhãn của A (B_cung_chieu chỉ để tham khảo).
+tang = (D.q_z < 0.05) & (D.q_xu_huong_4_nam < 0.05) & (D.z_xu_huong_4_nam > 0) & (D.chenh_tho_diem_pt > 0) & (D.chenh_dieu_chinh_do_dai_diem_pt > 0)
+giam = (D.q_z < 0.05) & (D.q_xu_huong_4_nam < 0.05) & (D.z_xu_huong_4_nam < 0) & (D.chenh_tho_diem_pt < 0) & (D.chenh_dieu_chinh_do_dai_diem_pt < 0)
+D["ket_luan"] = np.select([tang, giam], ["TĂNG (vững)", "GIẢM (vững)"], default="chưa rõ")
 D = D.reset_index().round(4)
 D.sort_values(["nhom_cap", "ma_nghe", "chenh_dieu_chinh_do_dai_diem_pt"], ascending=[False, True, False]) \
  .to_csv(f"{OUT}/bang/b5_thay_doi_2022_2025.csv", index=False, encoding="utf-8-sig")
 tc = D[D.nhom_cap == "tat_ca"]
 res = {"so_cap_nghe_ky_nang": int(len(tc)), "tang_vung": int((tc.ket_luan == "TĂNG (vững)").sum()),
        "giam_vung": int((tc.ket_luan == "GIẢM (vững)").sum()), "chua_ro": int((tc.ket_luan == "chưa rõ").sum()),
+       "cach_cu_tang_vung": int((tc.ket_luan_cu == "TĂNG (vững)").sum()), "cach_cu_giam_vung": int((tc.ket_luan_cu == "GIẢM (vững)").sum()),
        "thoi_gian_giay": round(time.time() - t0, 1)}
 log("B15_xu_huong", res); print(json.dumps(res, ensure_ascii=False))
 pd.set_option("display.width", 250)
