@@ -9,6 +9,7 @@ Cách dùng:
   python -m career_map.skills.features --tach tach_tap.csv --ra dac_trung.npz [--w2v spark|none] [--cores 4]
 """
 import argparse
+import os
 import re
 import time
 
@@ -34,7 +35,7 @@ def w2v_spark(van_ban_hoc, van_ban_tat_ca, cores=4):
     from pyspark.sql import SparkSession
     from pyspark.ml.feature import Word2Vec
     spark = (SparkSession.builder.master(f"local[{cores}]").appName("b8_w2v")
-             .config("spark.driver.memory", "3g").config("spark.ui.enabled", "false").getOrCreate())
+             .config("spark.driver.memory", os.environ.get("BD_DRIVER_MEM", "2g")).config("spark.ui.enabled", "false").getOrCreate())
     spark.sparkContext.setLogLevel("ERROR")
     df = spark.createDataFrame([(t,) for t in van_ban_hoc], ["tu"])
     mo_hinh = Word2Vec(vectorSize=SO_CHIEU_W2V, minCount=3, windowSize=5, maxIter=3, seed=HAT_GIONG,
@@ -49,7 +50,7 @@ def w2v_spark(van_ban_hoc, van_ban_tat_ca, cores=4):
     return ra, len(bang)
 
 
-def xay_dung(tach, w2v="spark", cores=4):
+def xay_dung(tach, w2v="spark", cores=2):
     t0 = time.time()
     tach = tach.drop_duplicates("id").reset_index(drop=True)
     van_ban = [chuan_hoa(s) for s in tach.text]
@@ -75,7 +76,7 @@ def xay_dung(tach, w2v="spark", cores=4):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--tach", required=True); ap.add_argument("--ra", required=True)
-    ap.add_argument("--w2v", default="spark", choices=["spark", "none"]); ap.add_argument("--cores", type=int, default=4)
+    ap.add_argument("--w2v", default="spark", choices=["spark", "none"]); ap.add_argument("--cores", type=int, default=2)
     x = ap.parse_args()
     t = pd.read_csv(x.tach, dtype=str).fillna("")
     ids, X, tt = xay_dung(t, x.w2v, x.cores)

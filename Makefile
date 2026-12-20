@@ -4,7 +4,7 @@ SPLIT ?= data/interim/tach_tap.csv
 LABELS ?= data/interim/nhan_tin.csv
 FEATS ?= data/processed/dac_trung.npz
 OUTDIR ?= data/processed/ds200_2r
-CORES ?= 4
+CORES ?= 2
 
 setup:
 	$(PY) -m pip install -r requirements.txt && $(PY) -m pip install -e .
