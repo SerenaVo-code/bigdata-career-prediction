@@ -24,3 +24,19 @@ def test_chon_nguong_tach_duoc():
 
 def test_nhan_ma_tran():
     assert list(nhan_ma_tran([("1", "A"), ("1", "B")], {("1", "B")})) == [0, 1]
+
+
+def test_bootstrap_f1_bao_gia_tri_diem():
+    import pandas as pd
+    from career_map.evaluation.metrics import bootstrap_f1
+    rng = np.random.default_rng(0)
+    dong = []
+    for i in range(60):
+        for m in ["X", "Y"]:
+            y = int(rng.random() < 0.4)
+            dong.append(("A", str(i), m, y, y))                                   # A đúng hết
+            dong.append(("C", str(i), m, int(rng.random() < 0.5), y))              # C đoán bừa
+    dd = pd.DataFrame(dong, columns=["cau_hinh", "id", "ma", "du_doan", "nhan_nguoi"])
+    ci = bootstrap_f1(dd, so_lan=300).set_index("cau_hinh")
+    assert ci.loc["A", "micro_F1_thap"] == 1.0
+    assert ci.loc["C", "micro_F1_cao"] < 1.0 and ci.loc["C", "chenh_micro_so_voi_A_cao"] < 0

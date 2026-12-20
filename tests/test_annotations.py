@@ -29,3 +29,13 @@ def test_bang_dai_va_dong_thuan(tmp_path):
     pd.DataFrame(dict(id=["1", "2"], job=["CNTT", "CNTT"])).to_csv(tmp_path / "tin.csv", index=False)
     tom = dong_thuan(f1, f2, str(tmp_path / "tin.csv"), str(tmp_path / "out"))
     assert tom["so_cap"] == 2 * len(codes["CNTT"]) and tom["so_bat_dong"] == 2
+
+
+def test_kappa_bootstrap_chua_diem_uoc_luong():
+    from career_map.labeling.annotations import kappa_bootstrap
+    idx = pd.MultiIndex.from_tuples([(str(i // 4), f"K{i % 4}") for i in range(80)], names=["id", "ma"])
+    a = pd.Series([i % 3 == 0 for i in range(80)], index=idx).astype(int)
+    b = a.copy(); b.iloc[::10] = 1 - b.iloc[::10]
+    k = cohen_kappa(a, b)[1]
+    lo, hi = kappa_bootstrap(a, b, so_lan=500)
+    assert lo <= k <= hi

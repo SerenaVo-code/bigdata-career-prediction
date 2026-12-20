@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import resource
+import subprocess
 import time
 import warnings
 
@@ -34,7 +35,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.svm import LinearSVC
 
 from career_map.common.text import HAT_GIONG, PHIEN_BAN, doc_pham_vi
-from career_map.evaluation.metrics import NGUONG_MAC_DINH, SO_LUOT_THU, chon_nguong, danh_gia, nhan_ma_tran
+from career_map.evaluation.metrics import NGUONG_MAC_DINH, SO_LUOT_THU, bootstrap_f1, chon_nguong, danh_gia, nhan_ma_tran
+from career_map.resources import skills_dictionary
 from career_map.skills.rule_a import doc_A_ngoai, du_doan_A
 
 warnings.filterwarnings("ignore")
@@ -44,10 +46,11 @@ CAU_HINH = [("A", None, None, None),
             ("C-LR", "nguoi", "980", "LR"), ("C-SVM", "nguoi", "980", "SVM")]
 
 
-def tao_mo_hinh(thuat_toan):
+def tao_mo_hinh(thuat_toan, can_bang=False):
+    cw = "balanced" if can_bang else None
     if thuat_toan == "LR":
-        return LogisticRegression(C=1.0, solver="liblinear", max_iter=2000, random_state=HAT_GIONG)
-    return LinearSVC(C=1.0, max_iter=5000, random_state=HAT_GIONG)
+        return LogisticRegression(C=1.0, solver="liblinear", max_iter=2000, class_weight=cw, random_state=HAT_GIONG)
+    return LinearSVC(C=1.0, max_iter=5000, class_weight=cw, random_state=HAT_GIONG)
 
 
 def diem(m, X, thuat_toan):
@@ -63,6 +66,20 @@ def bam_file(p):
         for b in iter(lambda: f.read(1 << 20), b""):
             h.update(b)
     return h.hexdigest()[:16]
+
+
+def bam_nhan(nhan, ids):
+    """Mã băm của phần nhãn thuộc các tin `ids` (thứ tự không ảnh hưởng)."""
+    d = nhan[nhan.id.isin(ids)][["id", "ma", "nhan"]].fillna("").sort_values(["id", "ma"])
+    return hashlib.sha256(d.to_csv(index=False).encode()).hexdigest()[:16]
+
+
+def commit_hien_tai():
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                              cwd=os.path.dirname(os.path.abspath(__file__)), timeout=5).stdout.strip() or "?"
+    except Exception:
+        return "?"
 
 
 def chay(x):
@@ -84,18 +101,36 @@ def chay(x):
     hoc980 = tap.get("hoc", tach.iloc[:0])
     hoc_lon = pd.concat([hoc980, tap.get("b2", tach.iloc[:0])])
     hc, kt = tap.get("hieu_chinh", tach.iloc[:0]), tap.get("kiem_thu", tach.iloc[:0])
+    can_C = (not x.chi) or any(c.startswith("C-") for c in x.chi)
     for ten, b in [("hoc", hoc980), ("hieu_chinh", hc), ("kiem_thu", kt)]:
+        if (ten == "hoc" and not can_C) or (ten == "kiem_thu" and not x.mo_kiem_thu):
+            continue
         thieu_nhan = set(b.id) - co_nhan_nguoi
-        if thieu_nhan and not (ten == "kiem_thu" and not x.mo_kiem_thu):
-            print(f"Cảnh báo: {len(thieu_nhan)} tin {ten} chưa có nhãn người (coi là không có kỹ năng nào).")
+        if thieu_nhan:
+            thong_bao = f"{len(thieu_nhan)}/{len(b)} tin {ten} chưa có nhãn người đã xác nhận."
+            if not x.cho_phep_thieu_nhan:
+                raise SystemExit(thong_bao + " Dừng để không khóa ngưỡng hay chấm điểm trên nhãn thiếu "
+                                 "(chỉ dùng --cho_phep_thieu_nhan khi chạy thử).")
+            print("Cảnh báo (chạy thử):", thong_bao, "Các tin này bị coi là không có kỹ năng nào.")
+    dau_vao = dict(tach=bam_file(x.tach), nhan_hoc_hc=bam_nhan(nhan, set(hoc980.id) | set(hc.id)),
+                   tu_dien=bam_file(skills_dictionary.__file__), A=bam_file(x.A_csv) if x.A_csv else "tu_dien",
+                   can_bang=bool(x.can_bang))
 
+    nhom_tin = {}
+    if x.nhom_tin:
+        g = pd.read_csv(x.nhom_tin, dtype=str)
+        nhom_tin = {n: set(d.id) for n, d in g.groupby("nhom")}
     os.makedirs(x.ra, exist_ok=True)
     duong_khoa = os.path.join(x.ra, "khoa.json")
     if x.mo_kiem_thu:
         with open(duong_khoa, encoding="utf-8") as f:
             khoa = json.load(f)
-        if khoa["dau_vao"]["tach"] != bam_file(x.tach):
-            raise SystemExit("tach_tap.csv đã đổi sau khi khóa – không mở kiểm thử.")
+        doi = [k for k, v in dau_vao.items() if khoa["dau_vao"].get(k) != v]
+        if doi:
+            raise SystemExit(f"Đầu vào đã đổi sau khi khóa ({', '.join(doi)}) – không mở kiểm thử. "
+                             "Chạy lại bước hiệu chỉnh với đầu vào mới, rồi mới mở kiểm thử.")
+        if khoa.get("commit") not in ("?", commit_hien_tai()):
+            print(f"Cảnh báo: mã đã đổi từ commit {khoa.get('commit')} lúc khóa sang {commit_hien_tai()}. Ghi rõ trong báo cáo.")
     tong_ket, theo_kn, nguong_ghi, du_doan = [], [], [], []
     ky_nang = sorted({k for j in tach.job.unique() for k in codes[j]})
 
@@ -114,7 +149,7 @@ def chay(x):
                 y = nhan_ma_tran([(i, k) for i in h.id], duong)
                 if y.min() == y.max():                       # thiếu một lớp → dự đoán hằng
                     mo_hinh[k] = ("hang", int(y[0])); continue
-                m = tao_mo_hinh(tt).fit(X[[vi_tri[i] for i in h.id]], y)
+                m = tao_mo_hinh(tt, x.can_bang).fit(X[[vi_tri[i] for i in h.id]], y)
                 mo_hinh[k] = ("mo_hinh", m)
         giay_hoc = time.time() - t0
 
@@ -161,6 +196,8 @@ def chay(x):
         if x.mo_kiem_thu:
             nam = kt.nam.astype(str)
             cac_tap += [("kiem_thu", kt), ("kiem_thu_2022_2025", kt[nam <= "2025"]), ("kiem_thu_2026", kt[nam == "2026"])]
+            for ten_nhom, ids_nhom in nhom_tin.items():          # ví dụ tin có / không có AI gợi ý
+                cac_tap.append((f"kiem_thu_{ten_nhom}", kt[kt.id.isin(ids_nhom)]))
         for ten_tap, b in cac_tap:
             if len(b) == 0:
                 continue
@@ -181,15 +218,18 @@ def chay(x):
     kn.to_csv(os.path.join(x.ra, f"theo_ky_nang{hau_to}.csv"), index=False, encoding="utf-8-sig")
     pd.concat(du_doan, ignore_index=True).to_csv(os.path.join(x.ra, f"du_doan{hau_to}.csv"), index=False, encoding="utf-8-sig")
     if not x.mo_kiem_thu:
-        khoa = dict(phien_ban=PHIEN_BAN, khoa_luc=time.strftime("%Y-%m-%d %H:%M:%S"),
-                    dau_vao=dict(tach=bam_file(x.tach), nhan_hoc_hc=bam_file(x.nhan),
-                                 A=bam_file(x.A_csv) if x.A_csv else "career_map/resources/skills_dictionary.py"),
+        khoa = dict(phien_ban=PHIEN_BAN, khoa_luc=time.strftime("%Y-%m-%d %H:%M:%S"), commit=commit_hien_tai(),
+                    dau_vao=dau_vao,
                     nguong={t: n for t, n in nguong_ghi}, so_luot_thu=SO_LUOT_THU, nguong_mac_dinh=NGUONG_MAC_DINH)
         with open(duong_khoa, "w", encoding="utf-8") as f:
             json.dump(khoa, f, ensure_ascii=False, indent=1)
         print("Đã khóa ngưỡng →", duong_khoa, "· Chưa mở tập kiểm thử.")
     else:
-        bat_dong_A(pd.concat(du_doan, ignore_index=True), tach, x.ra)
+        dd = pd.concat(du_doan, ignore_index=True)
+        bat_dong_A(dd, tach, x.ra)
+        ci = bootstrap_f1(dd[dd.tap == "kiem_thu"], so_lan=x.bootstrap, hat_giong=HAT_GIONG)
+        ci.to_csv(os.path.join(x.ra, "khoang_tin_cay_kiem_thu.csv"), index=False, encoding="utf-8-sig")
+        print(ci.round(3).to_string(index=False))
     return tk
 
 
@@ -216,5 +256,9 @@ if __name__ == "__main__":
     ap.add_argument("--dac_trung", required=True); ap.add_argument("--A_csv")
     ap.add_argument("--ra", default="kq"); ap.add_argument("--mo_kiem_thu", action="store_true")
     ap.add_argument("--chi", nargs="*", help="chỉ chạy một số cấu hình, ví dụ --chi A C-LR")
+    ap.add_argument("--can_bang", action="store_true", help="class_weight='balanced' cho LR và SVM (ghi riêng thư mục --ra)")
+    ap.add_argument("--nhom_tin", help="CSV id,nhom để báo riêng trên kiểm thử, ví dụ nhom=co_goi_y_AI / khong_goi_y_AI")
+    ap.add_argument("--bootstrap", type=int, default=1000, help="số lần lấy mẫu lại theo tin cho khoảng tin cậy")
+    ap.add_argument("--cho_phep_thieu_nhan", action="store_true", help="chỉ dùng khi chạy thử: không dừng khi thiếu nhãn")
     np.random.seed(HAT_GIONG)
     chay(ap.parse_args())
