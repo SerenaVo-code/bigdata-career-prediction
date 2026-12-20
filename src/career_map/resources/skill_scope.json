@@ -1,0 +1,762 @@
+{
+ "version": "DS200-2R-20261219-v1",
+ "codes": {
+  "CNTT": [
+   "AI_TAO_SINH",
+   "TU_DONG_HOA",
+   "PHAN_TICH_DL",
+   "EXCEL",
+   "BI",
+   "SQL",
+   "PYTHON",
+   "TIN_HOC_VP",
+   "QL_DU_AN",
+   "TIENG_ANH",
+   "TIENG_TRUNG",
+   "TIENG_NHAT",
+   "TIENG_HAN",
+   "GIAO_TIEP",
+   "LAM_VIEC_NHOM",
+   "GIAI_QUYET_VD",
+   "QL_THOI_GIAN",
+   "CHIU_AP_LUC",
+   "TU_HOC",
+   "SANG_TAO",
+   "THUYET_TRINH",
+   "DAM_PHAN",
+   "TU_DUY_PT",
+   "CAN_THAN",
+   "TRACH_NHIEM",
+   "TRUNG_THUC",
+   "DOC_LAP",
+   "THAI_DO",
+   "LAP_KE_HOACH",
+   "LINH_HOAT",
+   "LANH_DAO",
+   "KT_ERP",
+   "IT_JAVA",
+   "IT_JS",
+   "IT_FRONTEND",
+   "IT_DOTNET",
+   "IT_PHP",
+   "IT_CPP_GO",
+   "IT_MOBILE",
+   "IT_CSDL",
+   "IT_CLOUD",
+   "IT_DEVOPS",
+   "IT_GIT",
+   "IT_TEST",
+   "IT_AGILE",
+   "IT_API",
+   "IT_BAO_MAT",
+   "IT_MANG",
+   "IT_THUAT_TOAN",
+   "DL_ML",
+   "DL_BIGDATA",
+   "DL_ETL",
+   "DL_BA",
+   "TK_FIGMA",
+   "TK_UIUX"
+  ],
+  "DU_LIEU": [
+   "AI_TAO_SINH",
+   "TU_DONG_HOA",
+   "PHAN_TICH_DL",
+   "EXCEL",
+   "BI",
+   "SQL",
+   "PYTHON",
+   "TIN_HOC_VP",
+   "QL_DU_AN",
+   "TIENG_ANH",
+   "TIENG_TRUNG",
+   "TIENG_NHAT",
+   "TIENG_HAN",
+   "GIAO_TIEP",
+   "LAM_VIEC_NHOM",
+   "GIAI_QUYET_VD",
+   "QL_THOI_GIAN",
+   "CHIU_AP_LUC",
+   "TU_HOC",
+   "SANG_TAO",
+   "THUYET_TRINH",
+   "DAM_PHAN",
+   "TU_DUY_PT",
+   "CAN_THAN",
+   "TRACH_NHIEM",
+   "TRUNG_THUC",
+   "DOC_LAP",
+   "THAI_DO",
+   "LAP_KE_HOACH",
+   "LINH_HOAT",
+   "LANH_DAO",
+   "KT_ERP",
+   "IT_CSDL",
+   "IT_CLOUD",
+   "IT_GIT",
+   "IT_AGILE",
+   "DL_THONG_KE",
+   "DL_ML",
+   "DL_BIGDATA",
+   "DL_ETL",
+   "DL_BA",
+   "TK_FIGMA"
+  ],
+  "KE_TOAN": [
+   "AI_TAO_SINH",
+   "TU_DONG_HOA",
+   "PHAN_TICH_DL",
+   "EXCEL",
+   "BI",
+   "SQL",
+   "PYTHON",
+   "TIN_HOC_VP",
+   "QL_DU_AN",
+   "TIENG_ANH",
+   "TIENG_TRUNG",
+   "TIENG_NHAT",
+   "TIENG_HAN",
+   "GIAO_TIEP",
+   "LAM_VIEC_NHOM",
+   "GIAI_QUYET_VD",
+   "QL_THOI_GIAN",
+   "CHIU_AP_LUC",
+   "TU_HOC",
+   "SANG_TAO",
+   "THUYET_TRINH",
+   "DAM_PHAN",
+   "TU_DUY_PT",
+   "CAN_THAN",
+   "TRACH_NHIEM",
+   "TRUNG_THUC",
+   "DOC_LAP",
+   "THAI_DO",
+   "LAP_KE_HOACH",
+   "LINH_HOAT",
+   "LANH_DAO",
+   "KT_PHAN_MEM",
+   "KT_ERP",
+   "KT_THUE",
+   "KT_HACH_TOAN",
+   "KT_BCTC",
+   "KT_CHUAN_MUC",
+   "KT_CONG_NO",
+   "KT_GIA_THANH",
+   "KT_KIEM_SOAT",
+   "KT_CHUNG_CHI"
+  ],
+  "KS_DIEN": [
+   "AI_TAO_SINH",
+   "TU_DONG_HOA",
+   "PHAN_TICH_DL",
+   "EXCEL",
+   "BI",
+   "SQL",
+   "PYTHON",
+   "TIN_HOC_VP",
+   "QL_DU_AN",
+   "TIENG_ANH",
+   "TIENG_TRUNG",
+   "TIENG_NHAT",
+   "TIENG_HAN",
+   "GIAO_TIEP",
+   "LAM_VIEC_NHOM",
+   "GIAI_QUYET_VD",
+   "QL_THOI_GIAN",
+   "CHIU_AP_LUC",
+   "TU_HOC",
+   "SANG_TAO",
+   "THUYET_TRINH",
+   "DAM_PHAN",
+   "TU_DUY_PT",
+   "CAN_THAN",
+   "TRACH_NHIEM",
+   "TRUNG_THUC",
+   "DOC_LAP",
+   "THAI_DO",
+   "LAP_KE_HOACH",
+   "LINH_HOAT",
+   "LANH_DAO",
+   "XD_AUTOCAD",
+   "XD_BIM",
+   "XD_BAN_VE",
+   "XD_THI_CONG",
+   "XD_AN_TOAN",
+   "XD_TIEU_CHUAN",
+   "DI_PLC",
+   "DI_SCADA",
+   "DI_TU_DIEN",
+   "DI_CONG_NGHIEP",
+   "DI_NHUNG",
+   "DI_ROBOT",
+   "DI_DIEN_NHE",
+   "DI_MATLAB",
+   "DI_PM_TINH_TOAN",
+   "DI_NANG_LUONG"
+  ],
+  "MARKETING": [
+   "AI_TAO_SINH",
+   "TU_DONG_HOA",
+   "PHAN_TICH_DL",
+   "EXCEL",
+   "BI",
+   "SQL",
+   "PYTHON",
+   "TIN_HOC_VP",
+   "QL_DU_AN",
+   "TIENG_ANH",
+   "TIENG_TRUNG",
+   "TIENG_NHAT",
+   "TIENG_HAN",
+   "GIAO_TIEP",
+   "LAM_VIEC_NHOM",
+   "GIAI_QUYET_VD",
+   "QL_THOI_GIAN",
+   "CHIU_AP_LUC",
+   "TU_HOC",
+   "SANG_TAO",
+   "THUYET_TRINH",
+   "DAM_PHAN",
+   "TU_DUY_PT",
+   "CAN_THAN",
+   "TRACH_NHIEM",
+   "TRUNG_THUC",
+   "DOC_LAP",
+   "THAI_DO",
+   "LAP_KE_HOACH",
+   "LINH_HOAT",
+   "LANH_DAO",
+   "MK_DIGITAL",
+   "MK_ADS",
+   "MK_SEO",
+   "MK_CONTENT",
+   "MK_SOCIAL",
+   "MK_TMDT",
+   "MK_NGHIEN_CUU",
+   "MK_THUONG_HIEU",
+   "MK_DO_LUONG",
+   "MK_CRM",
+   "MK_KOL",
+   "MK_SU_KIEN",
+   "TK_PHOTOSHOP",
+   "TK_CANVA",
+   "TK_VIDEO"
+  ],
+  "THIET_KE": [
+   "AI_TAO_SINH",
+   "TU_DONG_HOA",
+   "PHAN_TICH_DL",
+   "EXCEL",
+   "BI",
+   "SQL",
+   "PYTHON",
+   "TIN_HOC_VP",
+   "QL_DU_AN",
+   "TIENG_ANH",
+   "TIENG_TRUNG",
+   "TIENG_NHAT",
+   "TIENG_HAN",
+   "GIAO_TIEP",
+   "LAM_VIEC_NHOM",
+   "GIAI_QUYET_VD",
+   "QL_THOI_GIAN",
+   "CHIU_AP_LUC",
+   "TU_HOC",
+   "SANG_TAO",
+   "THUYET_TRINH",
+   "DAM_PHAN",
+   "TU_DUY_PT",
+   "CAN_THAN",
+   "TRACH_NHIEM",
+   "TRUNG_THUC",
+   "DOC_LAP",
+   "THAI_DO",
+   "LAP_KE_HOACH",
+   "LINH_HOAT",
+   "LANH_DAO",
+   "MK_CONTENT",
+   "IT_FRONTEND",
+   "TK_PHOTOSHOP",
+   "TK_ILLUSTRATOR",
+   "TK_FIGMA",
+   "TK_CANVA",
+   "TK_VIDEO",
+   "TK_3D",
+   "TK_UIUX",
+   "TK_MY_THUAT",
+   "TK_NHAN_DIEN",
+   "TK_IN_AN",
+   "XD_AUTOCAD"
+  ],
+  "XAY_DUNG": [
+   "AI_TAO_SINH",
+   "TU_DONG_HOA",
+   "PHAN_TICH_DL",
+   "EXCEL",
+   "BI",
+   "SQL",
+   "PYTHON",
+   "TIN_HOC_VP",
+   "QL_DU_AN",
+   "TIENG_ANH",
+   "TIENG_TRUNG",
+   "TIENG_NHAT",
+   "TIENG_HAN",
+   "GIAO_TIEP",
+   "LAM_VIEC_NHOM",
+   "GIAI_QUYET_VD",
+   "QL_THOI_GIAN",
+   "CHIU_AP_LUC",
+   "TU_HOC",
+   "SANG_TAO",
+   "THUYET_TRINH",
+   "DAM_PHAN",
+   "TU_DUY_PT",
+   "CAN_THAN",
+   "TRACH_NHIEM",
+   "TRUNG_THUC",
+   "DOC_LAP",
+   "THAI_DO",
+   "LAP_KE_HOACH",
+   "LINH_HOAT",
+   "LANH_DAO",
+   "TK_3D",
+   "XD_AUTOCAD",
+   "XD_BIM",
+   "XD_KET_CAU",
+   "XD_DU_TOAN",
+   "XD_BAN_VE",
+   "XD_THI_CONG",
+   "XD_AN_TOAN",
+   "XD_TIEU_CHUAN",
+   "XD_TRAC_DIA"
+  ]
+ },
+ "skills": {
+  "AI_TAO_SINH": {
+   "group": "SO_AI",
+   "name": "Dùng công cụ AI (ChatGPT, Copilot, AI tạo sinh…)"
+  },
+  "BI": {
+   "group": "CONG_CU",
+   "name": "Công cụ BI (Power BI, Tableau, Looker…)"
+  },
+  "CAN_THAN": {
+   "group": "MEM",
+   "name": "Cẩn thận, tỉ mỉ"
+  },
+  "CHIU_AP_LUC": {
+   "group": "MEM",
+   "name": "Chịu áp lực công việc"
+  },
+  "DAM_PHAN": {
+   "group": "MEM",
+   "name": "Đàm phán, thuyết phục"
+  },
+  "DI_CONG_NGHIEP": {
+   "group": "CHUYEN_MON",
+   "name": "Điện công nghiệp, biến tần, trạm"
+  },
+  "DI_DIEN_NHE": {
+   "group": "CHUYEN_MON",
+   "name": "Hệ thống điện nhẹ (camera, báo cháy, BMS)"
+  },
+  "DI_MATLAB": {
+   "group": "CONG_CU",
+   "name": "MATLAB / Simulink / LabVIEW"
+  },
+  "DI_NANG_LUONG": {
+   "group": "CHUYEN_MON",
+   "name": "Năng lượng tái tạo (điện mặt trời…)"
+  },
+  "DI_NHUNG": {
+   "group": "CHUYEN_MON",
+   "name": "Điện tử, lập trình nhúng (vi điều khiển, PCB)"
+  },
+  "DI_PLC": {
+   "group": "CONG_CU",
+   "name": "Lập trình PLC (Siemens, Mitsubishi…)"
+  },
+  "DI_PM_TINH_TOAN": {
+   "group": "CONG_CU",
+   "name": "Phần mềm tính toán điện (ETAP, Dialux, PVsyst)"
+  },
+  "DI_ROBOT": {
+   "group": "CHUYEN_MON",
+   "name": "Robot, cảm biến, khí nén"
+  },
+  "DI_SCADA": {
+   "group": "CONG_CU",
+   "name": "SCADA / HMI"
+  },
+  "DI_TU_DIEN": {
+   "group": "CHUYEN_MON",
+   "name": "Thiết kế tủ điện, sơ đồ mạch"
+  },
+  "DL_BA": {
+   "group": "CHUYEN_MON",
+   "name": "Phân tích yêu cầu (BRD, user story, UML…)"
+  },
+  "DL_BIGDATA": {
+   "group": "CONG_CU",
+   "name": "Dữ liệu lớn (Spark, Hadoop, Kafka…)"
+  },
+  "DL_ETL": {
+   "group": "CHUYEN_MON",
+   "name": "ETL, kho dữ liệu"
+  },
+  "DL_ML": {
+   "group": "SO_AI",
+   "name": "Học máy / mô hình dự báo"
+  },
+  "DL_THONG_KE": {
+   "group": "CHUYEN_MON",
+   "name": "Thống kê"
+  },
+  "DOC_LAP": {
+   "group": "MEM",
+   "name": "Làm việc độc lập"
+  },
+  "EXCEL": {
+   "group": "CONG_CU",
+   "name": "Excel / Google Sheets"
+  },
+  "GIAI_QUYET_VD": {
+   "group": "MEM",
+   "name": "Giải quyết vấn đề"
+  },
+  "GIAO_TIEP": {
+   "group": "MEM",
+   "name": "Giao tiếp"
+  },
+  "IT_AGILE": {
+   "group": "CHUYEN_MON",
+   "name": "Agile / Scrum / Jira"
+  },
+  "IT_API": {
+   "group": "CHUYEN_MON",
+   "name": "API, microservice"
+  },
+  "IT_BAO_MAT": {
+   "group": "CHUYEN_MON",
+   "name": "Bảo mật, an ninh mạng"
+  },
+  "IT_CLOUD": {
+   "group": "CONG_CU",
+   "name": "Điện toán đám mây (AWS, Azure, GCP)"
+  },
+  "IT_CPP_GO": {
+   "group": "CONG_CU",
+   "name": "C/C++, Go, Rust"
+  },
+  "IT_CSDL": {
+   "group": "CHUYEN_MON",
+   "name": "Cơ sở dữ liệu (MySQL, MongoDB…)"
+  },
+  "IT_DEVOPS": {
+   "group": "CONG_CU",
+   "name": "DevOps (Docker, Kubernetes, CI/CD, Linux)"
+  },
+  "IT_DOTNET": {
+   "group": "CONG_CU",
+   "name": ".NET / C#"
+  },
+  "IT_FRONTEND": {
+   "group": "CONG_CU",
+   "name": "Frontend (React, Angular, Vue, HTML/CSS)"
+  },
+  "IT_GIT": {
+   "group": "CONG_CU",
+   "name": "Quản lý mã nguồn (Git)"
+  },
+  "IT_JAVA": {
+   "group": "CONG_CU",
+   "name": "Java / Spring"
+  },
+  "IT_JS": {
+   "group": "CONG_CU",
+   "name": "JavaScript / TypeScript / Node.js"
+  },
+  "IT_MANG": {
+   "group": "CHUYEN_MON",
+   "name": "Mạng máy tính, máy chủ"
+  },
+  "IT_MOBILE": {
+   "group": "CONG_CU",
+   "name": "Lập trình di động (Android, iOS, Flutter)"
+  },
+  "IT_PHP": {
+   "group": "CONG_CU",
+   "name": "PHP / Laravel / WordPress"
+  },
+  "IT_TEST": {
+   "group": "CHUYEN_MON",
+   "name": "Kiểm thử phần mềm"
+  },
+  "IT_THUAT_TOAN": {
+   "group": "CHUYEN_MON",
+   "name": "Thuật toán, cấu trúc dữ liệu, OOP"
+  },
+  "KT_BCTC": {
+   "group": "CHUYEN_MON",
+   "name": "Lập báo cáo tài chính / quản trị"
+  },
+  "KT_CHUAN_MUC": {
+   "group": "CHUYEN_MON",
+   "name": "Chuẩn mực, chế độ kế toán (VAS, IFRS, TT200…)"
+  },
+  "KT_CHUNG_CHI": {
+   "group": "CHUNG_CHI",
+   "name": "Chứng chỉ nghề (CPA, ACCA, CMA…)"
+  },
+  "KT_CONG_NO": {
+   "group": "CHUYEN_MON",
+   "name": "Quản lý công nợ"
+  },
+  "KT_ERP": {
+   "group": "CONG_CU",
+   "name": "Hệ thống ERP (SAP, Oracle, Odoo…)"
+  },
+  "KT_GIA_THANH": {
+   "group": "CHUYEN_MON",
+   "name": "Kế toán giá thành, chi phí"
+  },
+  "KT_HACH_TOAN": {
+   "group": "CHUYEN_MON",
+   "name": "Chứng từ, hạch toán, sổ sách"
+  },
+  "KT_KIEM_SOAT": {
+   "group": "CHUYEN_MON",
+   "name": "Kiểm toán, kiểm soát nội bộ"
+  },
+  "KT_PHAN_MEM": {
+   "group": "CONG_CU",
+   "name": "Phần mềm kế toán (MISA, Fast, Bravo…)"
+  },
+  "KT_THUE": {
+   "group": "CHUYEN_MON",
+   "name": "Thuế (kê khai, quyết toán)"
+  },
+  "LAM_VIEC_NHOM": {
+   "group": "MEM",
+   "name": "Làm việc nhóm"
+  },
+  "LANH_DAO": {
+   "group": "MEM",
+   "name": "Lãnh đạo, quản lý đội nhóm"
+  },
+  "LAP_KE_HOACH": {
+   "group": "MEM",
+   "name": "Lập kế hoạch"
+  },
+  "LINH_HOAT": {
+   "group": "MEM",
+   "name": "Linh hoạt, thích nghi"
+  },
+  "MK_ADS": {
+   "group": "CHUYEN_MON",
+   "name": "Chạy quảng cáo (Facebook/Google/TikTok Ads)"
+  },
+  "MK_CONTENT": {
+   "group": "CHUYEN_MON",
+   "name": "Viết nội dung, kịch bản"
+  },
+  "MK_CRM": {
+   "group": "CONG_CU",
+   "name": "CRM, email marketing"
+  },
+  "MK_DIGITAL": {
+   "group": "CHUYEN_MON",
+   "name": "Digital marketing"
+  },
+  "MK_DO_LUONG": {
+   "group": "CHUYEN_MON",
+   "name": "Đo lường hiệu quả (Google Analytics, ROI…)"
+  },
+  "MK_KOL": {
+   "group": "CHUYEN_MON",
+   "name": "Làm việc với KOL/KOC, influencer"
+  },
+  "MK_NGHIEN_CUU": {
+   "group": "CHUYEN_MON",
+   "name": "Nghiên cứu thị trường, khách hàng"
+  },
+  "MK_SEO": {
+   "group": "CHUYEN_MON",
+   "name": "SEO / SEM"
+  },
+  "MK_SOCIAL": {
+   "group": "CHUYEN_MON",
+   "name": "Mạng xã hội (Facebook, TikTok, Zalo…)"
+  },
+  "MK_SU_KIEN": {
+   "group": "CHUYEN_MON",
+   "name": "Tổ chức sự kiện, PR"
+  },
+  "MK_THUONG_HIEU": {
+   "group": "CHUYEN_MON",
+   "name": "Xây dựng thương hiệu"
+  },
+  "MK_TMDT": {
+   "group": "CHUYEN_MON",
+   "name": "Thương mại điện tử (Shopee, Lazada…)"
+  },
+  "PHAN_TICH_DL": {
+   "group": "SO_AI",
+   "name": "Phân tích dữ liệu, số liệu"
+  },
+  "PYTHON": {
+   "group": "CONG_CU",
+   "name": "Python"
+  },
+  "QL_DU_AN": {
+   "group": "CHUYEN_MON",
+   "name": "Quản lý dự án (MS Project, Agile…)"
+  },
+  "QL_THOI_GIAN": {
+   "group": "MEM",
+   "name": "Quản lý thời gian, sắp xếp công việc"
+  },
+  "SANG_TAO": {
+   "group": "MEM",
+   "name": "Sáng tạo"
+  },
+  "SQL": {
+   "group": "CONG_CU",
+   "name": "SQL / truy vấn cơ sở dữ liệu"
+  },
+  "THAI_DO": {
+   "group": "MEM",
+   "name": "Chăm chỉ, nhiệt tình, nhanh nhẹn"
+  },
+  "THUYET_TRINH": {
+   "group": "MEM",
+   "name": "Thuyết trình"
+  },
+  "TIENG_ANH": {
+   "group": "NGOAI_NGU",
+   "name": "Tiếng Anh"
+  },
+  "TIENG_HAN": {
+   "group": "NGOAI_NGU",
+   "name": "Tiếng Hàn"
+  },
+  "TIENG_NHAT": {
+   "group": "NGOAI_NGU",
+   "name": "Tiếng Nhật"
+  },
+  "TIENG_TRUNG": {
+   "group": "NGOAI_NGU",
+   "name": "Tiếng Trung"
+  },
+  "TIN_HOC_VP": {
+   "group": "CONG_CU",
+   "name": "Tin học văn phòng (Word, PowerPoint…)"
+  },
+  "TK_3D": {
+   "group": "CONG_CU",
+   "name": "Đồ họa 3D (3ds Max, Blender, SketchUp)"
+  },
+  "TK_CANVA": {
+   "group": "CONG_CU",
+   "name": "Canva / CapCut"
+  },
+  "TK_FIGMA": {
+   "group": "CONG_CU",
+   "name": "Figma / Adobe XD"
+  },
+  "TK_ILLUSTRATOR": {
+   "group": "CONG_CU",
+   "name": "Illustrator / CorelDRAW / InDesign"
+  },
+  "TK_IN_AN": {
+   "group": "CHUYEN_MON",
+   "name": "In ấn, bao bì"
+  },
+  "TK_MY_THUAT": {
+   "group": "CHUYEN_MON",
+   "name": "Mỹ thuật: bố cục, màu sắc, typography"
+  },
+  "TK_NHAN_DIEN": {
+   "group": "CHUYEN_MON",
+   "name": "Nhận diện thương hiệu, logo"
+  },
+  "TK_PHOTOSHOP": {
+   "group": "CONG_CU",
+   "name": "Photoshop / Lightroom"
+  },
+  "TK_UIUX": {
+   "group": "CHUYEN_MON",
+   "name": "Thiết kế UI/UX"
+  },
+  "TK_VIDEO": {
+   "group": "CONG_CU",
+   "name": "Dựng video, motion (Premiere, After Effects)"
+  },
+  "TRACH_NHIEM": {
+   "group": "MEM",
+   "name": "Tinh thần trách nhiệm, chủ động"
+  },
+  "TRUNG_THUC": {
+   "group": "MEM",
+   "name": "Trung thực, chính trực"
+  },
+  "TU_DONG_HOA": {
+   "group": "SO_AI",
+   "name": "Tự động hóa quy trình (RPA, macro, Power Automate…)"
+  },
+  "TU_DUY_PT": {
+   "group": "MEM",
+   "name": "Tư duy phân tích, logic, phản biện"
+  },
+  "TU_HOC": {
+   "group": "MEM",
+   "name": "Tự học, ham học hỏi"
+  },
+  "XD_AN_TOAN": {
+   "group": "CHUYEN_MON",
+   "name": "An toàn lao động, PCCC"
+  },
+  "XD_AUTOCAD": {
+   "group": "CONG_CU",
+   "name": "AutoCAD"
+  },
+  "XD_BAN_VE": {
+   "group": "CHUYEN_MON",
+   "name": "Đọc/triển khai bản vẽ"
+  },
+  "XD_BIM": {
+   "group": "CONG_CU",
+   "name": "Revit / BIM / Tekla"
+  },
+  "XD_DU_TOAN": {
+   "group": "CHUYEN_MON",
+   "name": "Dự toán, bóc khối lượng"
+  },
+  "XD_KET_CAU": {
+   "group": "CHUYEN_MON",
+   "name": "Tính toán kết cấu (SAP2000, ETABS…)"
+  },
+  "XD_THI_CONG": {
+   "group": "CHUYEN_MON",
+   "name": "Giám sát thi công, nghiệm thu"
+  },
+  "XD_TIEU_CHUAN": {
+   "group": "CHUYEN_MON",
+   "name": "Tiêu chuẩn, quy chuẩn (TCVN, QCVN)"
+  },
+  "XD_TRAC_DIA": {
+   "group": "CHUYEN_MON",
+   "name": "Trắc địa"
+  }
+ },
+ "jobs": {
+  "CNTT": "Công nghệ thông tin – lập trình",
+  "DU_LIEU": "Phân tích dữ liệu – AI",
+  "KE_TOAN": "Kế toán – kiểm toán",
+  "KS_DIEN": "Kỹ sư điện – điện tử – tự động hóa",
+  "MARKETING": "Marketing – truyền thông – TMĐT",
+  "THIET_KE": "Thiết kế đồ họa – mỹ thuật",
+  "XAY_DUNG": "Kỹ sư xây dựng – công trình"
+ }
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "career-map"
+version = "0.1.0"
+description = "Bản đồ kỹ năng nghề từ tin tuyển dụng Việt Nam – DS200 Nhóm 20, UIT"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4", "pyarrow>=14", "pyspark==3.5.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"career_map.resources" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

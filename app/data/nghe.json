@@ -1,0 +1,103 @@
+{
+  "ghi_chu": "Nhiệm vụ nghề do nhóm soạn dựa trên mô tả nhóm nghề ISCO-08 và cách các tin tuyển dụng TiniX mô tả công việc. Mã kỹ năng nối sang tỷ lệ tin thật trong ty_le_ky_nang.json.",
+  "nghe": [
+    {"ma": "DU_LIEU", "ten": "Phân tích dữ liệu – AI",
+     "mo_ta": "Biến số liệu thành câu trả lời để người khác ra quyết định: hôm nay bán chạy món gì, khách hàng nào sắp bỏ đi, chiến dịch nào hiệu quả.",
+     "nhiem_vu": [
+       {"ma": "dl1", "ten": "Thu thập và làm sạch số liệu từ khảo sát, hệ thống bán hàng", "hoat_dong": ["sap_xep_giay_to", "tim_quy_luat"], "ky_nang": ["SQL", "DL_ETL"]},
+       {"ma": "dl2", "ten": "Tìm xu hướng, quy luật ẩn trong số liệu", "hoat_dong": ["tim_quy_luat", "giai_bai_kho"], "ky_nang": ["PHAN_TICH_DL", "TU_DUY_PT", "DL_THONG_KE"]},
+       {"ma": "dl3", "ten": "Vẽ biểu đồ, làm báo cáo và bảng theo dõi (dashboard)", "hoat_dong": ["ve_bieu_do"], "ky_nang": ["PHAN_TICH_DL", "BI", "EXCEL"]},
+       {"ma": "dl4", "ten": "Giải thích phát hiện cho người không chuyên", "hoat_dong": ["giai_thich_ket_qua"], "ky_nang": ["GIAO_TIEP", "THUYET_TRINH"]},
+       {"ma": "dl5", "ten": "Viết code Python, xây mô hình dự báo, dùng công cụ AI", "hoat_dong": ["lap_trinh", "giai_bai_kho"], "ky_nang": ["PYTHON", "DL_ML", "AI_TAO_SINH"]}
+     ],
+     "viec_thu": [
+       {"ten": "Làm một khảo sát 5 câu trong lớp, vẽ hai biểu đồ và viết ba câu giải thích một phát hiện", "nhiem_vu": ["dl2", "dl3", "dl4"]},
+       {"ten": "Học thử 30 phút một bài SQL miễn phí trên mạng (ví dụ SQLBolt) và ghi lại phần em thấy dễ, phần thấy khó", "nhiem_vu": ["dl1"]},
+       {"ten": "Nhờ một công cụ AI giải thích một biểu đồ trong sách Địa lý, rồi tự kiểm tra xem lời giải thích có đúng không", "nhiem_vu": ["dl5", "dl4"]}
+     ]},
+    {"ma": "CNTT", "ten": "Công nghệ thông tin – lập trình",
+     "mo_ta": "Viết và duy trì phần mềm, website, ứng dụng; giữ cho hệ thống máy tính và mạng chạy ổn định.",
+     "nhiem_vu": [
+       {"ma": "it1", "ten": "Viết code tạo website, ứng dụng, phần mềm", "hoat_dong": ["lap_trinh"], "ky_nang": ["IT_FRONTEND", "IT_JS", "IT_API"]},
+       {"ma": "it2", "ten": "Tìm và sửa lỗi chương trình, kiểm thử", "hoat_dong": ["giai_bai_kho", "sua_may_tinh"], "ky_nang": ["IT_TEST", "GIAI_QUYET_VD"]},
+       {"ma": "it3", "ten": "Thiết kế cách chương trình xử lý dữ liệu, thuật toán, cơ sở dữ liệu", "hoat_dong": ["giai_bai_kho", "tim_quy_luat"], "ky_nang": ["IT_CSDL", "SQL", "IT_THUAT_TOAN"]},
+       {"ma": "it4", "ten": "Đọc tài liệu kỹ thuật tiếng Anh, tự học công nghệ mới", "hoat_dong": ["doc_tieng_anh"], "ky_nang": ["TIENG_ANH", "TU_HOC"]},
+       {"ma": "it5", "ten": "Cài đặt, vận hành máy chủ và mạng", "hoat_dong": ["sua_may_tinh"], "ky_nang": ["IT_MANG", "IT_DEVOPS"]}
+     ],
+     "viec_thu": [
+       {"ten": "Làm một trang web giới thiệu bản thân bằng HTML trong một buổi (có thể theo hướng dẫn của W3Schools)", "nhiem_vu": ["it1"]},
+       {"ten": "Giải ba bài lập trình mức dễ trên một trang luyện tập và ghi lại lỗi em gặp", "nhiem_vu": ["it2", "it3"]},
+       {"ten": "Đọc một đoạn hướng dẫn kỹ thuật bằng tiếng Anh và tóm tắt lại bằng tiếng Việt cho bạn", "nhiem_vu": ["it4"]}
+     ]},
+    {"ma": "MARKETING", "ten": "Marketing – truyền thông – thương mại điện tử",
+     "mo_ta": "Giúp sản phẩm đến đúng người: hiểu khách hàng, làm nội dung, chạy chiến dịch và đo xem cách nào hiệu quả.",
+     "nhiem_vu": [
+       {"ma": "mk1", "ten": "Tìm hiểu khách hàng thích gì, đọc bình luận và góp ý", "hoat_dong": ["tim_hieu_nguoi_xem"], "ky_nang": ["MK_NGHIEN_CUU", "GIAO_TIEP"]},
+       {"ma": "mk2", "ten": "Viết nội dung, kịch bản cho bài đăng và video", "hoat_dong": ["viet_noi_dung", "quay_dung_video"], "ky_nang": ["MK_CONTENT", "MK_SOCIAL", "SANG_TAO"]},
+       {"ma": "mk3", "ten": "Lên kế hoạch và tổ chức chiến dịch, sự kiện", "hoat_dong": ["to_chuc_su_kien"], "ky_nang": ["LAP_KE_HOACH", "MK_SU_KIEN"]},
+       {"ma": "mk4", "ten": "Đo kết quả quảng cáo bằng số liệu, chọn cách hiệu quả hơn", "hoat_dong": ["tim_quy_luat", "ve_bieu_do"], "ky_nang": ["MK_DO_LUONG", "PHAN_TICH_DL", "MK_ADS"]},
+       {"ma": "mk5", "ten": "Thuyết phục, làm việc với khách hàng và đối tác", "hoat_dong": ["thuyet_phuc_ban_hang", "giai_thich_ket_qua"], "ky_nang": ["GIAO_TIEP", "DAM_PHAN"]}
+     ],
+     "viec_thu": [
+       {"ten": "Viết ba cách giới thiệu khác nhau cho cùng một hoạt động của lớp, hỏi năm bạn thích cách nào và vì sao", "nhiem_vu": ["mk1", "mk2"]},
+       {"ten": "So lượt thích, bình luận của năm bài đăng trên trang của trường, đoán vì sao bài nào hiệu quả hơn", "nhiem_vu": ["mk4"]},
+       {"ten": "Lập kế hoạch một trang cho một sự kiện nhỏ của lớp: mục tiêu, người tham gia, kênh thông báo", "nhiem_vu": ["mk3"]}
+     ]},
+    {"ma": "THIET_KE", "ten": "Thiết kế đồ họa – mỹ thuật",
+     "mo_ta": "Dùng hình ảnh, màu sắc, bố cục để truyền thông điệp: poster, bao bì, nhận diện thương hiệu, giao diện ứng dụng, video.",
+     "nhiem_vu": [
+       {"ma": "tk1", "ten": "Thiết kế poster, ấn phẩm, logo, bao bì", "hoat_dong": ["thiet_ke_an_pham"], "ky_nang": ["TK_PHOTOSHOP", "TK_ILLUSTRATOR", "TK_IN_AN"]},
+       {"ma": "tk2", "ten": "Vẽ minh họa, phối màu, dựng bố cục", "hoat_dong": ["ve_tranh"], "ky_nang": ["TK_MY_THUAT", "SANG_TAO"]},
+       {"ma": "tk3", "ten": "Thiết kế giao diện ứng dụng, website dễ dùng", "hoat_dong": ["thiet_ke_an_pham", "tim_hieu_nguoi_xem"], "ky_nang": ["TK_UIUX", "TK_FIGMA"]},
+       {"ma": "tk4", "ten": "Làm ảnh, video cho mạng xã hội", "hoat_dong": ["quay_dung_video"], "ky_nang": ["TK_VIDEO"]},
+       {"ma": "tk5", "ten": "Nhận góp ý của khách và sửa bản thiết kế", "hoat_dong": ["tim_hieu_nguoi_xem", "giai_thich_ket_qua"], "ky_nang": ["GIAO_TIEP", "LAM_VIEC_NHOM"]}
+     ],
+     "viec_thu": [
+       {"ten": "Thiết kế lại poster một hoạt động của trường bằng Canva, đặt cạnh bản cũ và viết ra ba điểm em đã đổi", "nhiem_vu": ["tk1"]},
+       {"ten": "Phác ba màn hình cho một ứng dụng nhắc lịch học, trên giấy hoặc trên Figma", "nhiem_vu": ["tk3"]},
+       {"ten": "Nhờ ba bạn góp ý một bản thiết kế của em, chọn một góp ý và sửa theo", "nhiem_vu": ["tk5"]}
+     ]},
+    {"ma": "KE_TOAN", "ten": "Kế toán – kiểm toán",
+     "mo_ta": "Ghi lại và kiểm tra mọi khoản tiền ra vào của tổ chức, lập báo cáo tài chính và báo cáo thuế đúng quy định.",
+     "nhiem_vu": [
+       {"ma": "kt1", "ten": "Ghi chép, hạch toán thu chi từ chứng từ, hóa đơn", "hoat_dong": ["quan_ly_tien", "sap_xep_giay_to"], "ky_nang": ["KT_HACH_TOAN", "KT_PHAN_MEM"]},
+       {"ma": "kt2", "ten": "Đối chiếu số liệu, công nợ, phát hiện chỗ sai lệch", "hoat_dong": ["sap_xep_giay_to", "tim_quy_luat"], "ky_nang": ["KT_CONG_NO", "CAN_THAN"]},
+       {"ma": "kt3", "ten": "Lập báo cáo tài chính và báo cáo thuế", "hoat_dong": ["sap_xep_giay_to", "ve_bieu_do"], "ky_nang": ["KT_BCTC", "KT_THUE"]},
+       {"ma": "kt4", "ten": "Dùng phần mềm kế toán và Excel hằng ngày", "hoat_dong": ["quan_ly_tien"], "ky_nang": ["KT_PHAN_MEM", "EXCEL"]},
+       {"ma": "kt5", "ten": "Giải thích tình hình tiền bạc cho quản lý", "hoat_dong": ["giai_thich_ket_qua"], "ky_nang": ["GIAO_TIEP", "TRUNG_THUC"]}
+     ],
+     "viec_thu": [
+       {"ten": "Ghi mọi khoản chi của em trong bảy ngày bằng Google Sheets, rồi tính tổng theo từng loại", "nhiem_vu": ["kt1", "kt4"]},
+       {"ten": "Đối chiếu sổ quỹ lớp với các biên lai, tìm xem có khoản nào chưa khớp", "nhiem_vu": ["kt2"]},
+       {"ten": "Lấy một hóa đơn mua hàng, đánh dấu tên người bán, tiền thuế và tổng tiền", "nhiem_vu": ["kt3"]}
+     ]},
+    {"ma": "XAY_DUNG", "ten": "Kỹ sư xây dựng – công trình",
+     "mo_ta": "Biến bản vẽ thành nhà, cầu, đường: tính toán, dự toán, giám sát thi công an toàn và đúng chất lượng.",
+     "nhiem_vu": [
+       {"ma": "xd1", "ten": "Đọc và triển khai bản vẽ công trình", "hoat_dong": ["ve_ky_thuat"], "ky_nang": ["XD_BAN_VE", "XD_AUTOCAD"]},
+       {"ma": "xd2", "ten": "Giám sát thi công, nghiệm thu tại công trường", "hoat_dong": ["lam_ngoai_troi"], "ky_nang": ["XD_THI_CONG", "XD_AN_TOAN"]},
+       {"ma": "xd3", "ten": "Tính kết cấu, khối lượng, dự toán chi phí", "hoat_dong": ["giai_bai_kho", "tim_quy_luat"], "ky_nang": ["XD_DU_TOAN", "XD_KET_CAU"]},
+       {"ma": "xd4", "ten": "Dựng mô hình công trình trên máy (AutoCAD, BIM)", "hoat_dong": ["ve_ky_thuat", "lam_mo_hinh"], "ky_nang": ["XD_AUTOCAD", "XD_BIM"]},
+       {"ma": "xd5", "ten": "Phối hợp các đội thợ, nhà thầu theo tiến độ", "hoat_dong": ["to_chuc_su_kien", "giai_thich_ket_qua"], "ky_nang": ["GIAO_TIEP", "LAP_KE_HOACH"]}
+     ],
+     "viec_thu": [
+       {"ten": "Đo phòng của em và vẽ mặt bằng theo tỉ lệ 1:50 trên giấy kẻ ô", "nhiem_vu": ["xd1", "xd4"]},
+       {"ten": "Làm một cây cầu bằng que kem và thử xem nó chịu được bao nhiêu quyển sách", "nhiem_vu": ["xd3"]},
+       {"ten": "Xem một video công trường, ghi lại năm việc khác nhau đang diễn ra và ai làm việc đó", "nhiem_vu": ["xd2", "xd5"]}
+     ]},
+    {"ma": "KS_DIEN", "ten": "Kỹ sư điện – điện tử – tự động hóa",
+     "mo_ta": "Thiết kế, lắp đặt và vận hành hệ thống điện, dây chuyền tự động trong nhà máy và công trình.",
+     "nhiem_vu": [
+       {"ma": "di1", "ten": "Lắp đặt, vận hành hệ thống điện, tủ điện", "hoat_dong": ["lap_mach", "sua_do_dien"], "ky_nang": ["DI_TU_DIEN", "DI_CONG_NGHIEP"]},
+       {"ma": "di2", "ten": "Lập trình PLC, vi điều khiển, robot", "hoat_dong": ["lap_mach", "lap_trinh"], "ky_nang": ["DI_PLC", "DI_ROBOT"]},
+       {"ma": "di3", "ten": "Tìm và sửa lỗi thiết bị", "hoat_dong": ["sua_do_dien", "giai_bai_kho"], "ky_nang": ["GIAI_QUYET_VD", "DI_CONG_NGHIEP"]},
+       {"ma": "di4", "ten": "Đọc bản vẽ điện, thiết kế mạch", "hoat_dong": ["ve_ky_thuat", "lap_mach"], "ky_nang": ["XD_BAN_VE", "XD_AUTOCAD"]},
+       {"ma": "di5", "ten": "Làm việc tại nhà máy, công trình, tuân thủ an toàn", "hoat_dong": ["lam_ngoai_troi"], "ky_nang": ["XD_THI_CONG", "XD_AN_TOAN"]}
+     ],
+     "viec_thu": [
+       {"ten": "Lắp một mạch đèn LED nhấp nháy bằng bộ Arduino, hoặc mô phỏng miễn phí trên Tinkercad", "nhiem_vu": ["di1", "di2"]},
+       {"ten": "Nhờ người lớn chỉ cầu dao, ổ cắm, dây nối đất trong nhà và giải thích chúng dùng để làm gì (chỉ quan sát, không tự tháo)", "nhiem_vu": ["di1", "di5"]},
+       {"ten": "Xem video một dây chuyền tự động, ghi lại những cảm biến và bước điều khiển em nhận ra", "nhiem_vu": ["di2", "di3"]}
+     ]}
+  ]
+}

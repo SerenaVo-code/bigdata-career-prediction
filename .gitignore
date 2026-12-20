@@ -1,0 +1,29 @@
+# Dữ liệu: không đưa lên Git (tải từ Drive, xem data/README.md)
+data/**
+!data/README.md
+!data/*/
+!data/*/.gitkeep
+*.parquet
+*.npz
+*.npy
+*.zip
+tach_tap*.csv
+du_doan_A_*.csv
+
+# Nhãn gán tay và kết quả chạy (lưu trên Drive)
+DS200_*.json
+thong_nhat_*.json
+**/kq/
+**/bao_cao_28/
+*.log
+
+# Python / Spark
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+.venv/
+.env
